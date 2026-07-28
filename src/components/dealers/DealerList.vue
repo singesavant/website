@@ -9,14 +9,14 @@
 
           <div class="filter-icons">
               <div 
-                  v-for="type in availableTypes" 
-                  :key="type" 
+                  v-for="group in availableGroups" 
+                  :key="group.id" 
                   class="filter-icon"
-                  :class="{ 'filter-icon-active': selectedTypes.includes(type) }"
-                  @click="toggleType(type)"
+                  :class="{ 'filter-icon-active': selectedGroups.includes(group.id) }"
+                  @click="toggleGroup(group.id)"
               >
-                  <i :class="getMarkerIconClass(type)"></i>
-                  <div class="filter-tooltip">{{ type }} ({{ getDealerCountByType(type) }})</div>
+                  <i :class="group.icon"></i>
+                  <div class="filter-tooltip">{{ group.label }} ({{ getDealerCountByGroup(group.id) }})</div>
               </div>
           </div>
 
@@ -62,9 +62,36 @@ var data = {
 
     accessToken: "pk.eyJ1Ijoic2luZ2VzYXZhbnQiLCJhIjoiY2tsY2RiY2J6MG9nMzJ3czR3ejdwcGZxOCJ9.OfGS7zMY7PuU0kVjJrPm2Q", // your access token. Needed if you using Mapbox maps
     mapStyle: "mapbox://styles/mapbox/dark-v10", // your map style
-    selectedTypes: [],
+    selectedGroups: [],
     showFilterPanel: false
 }
+
+const DEALER_GROUPS = [
+    {
+        id: 'bars',
+        label: 'Bars',
+        icon: 'las la-beer',
+        matches: ['bar']
+    },
+    {
+        id: 'shops',
+        label: 'Cavistes et Supermarchés',
+        icon: 'las la-shopping-bag',
+        matches: ['caviste', 'supermarch', 'épicerie', 'epicerie', 'cave', 'magasin', 'store']
+    },
+    {
+        id: 'restaurants',
+        label: 'Restaurants',
+        icon: 'las la-hamburger',
+        matches: ['resto', 'restaurant']
+    },
+    {
+        id: 'others',
+        label: 'Autres points de vente',
+        icon: 'las la-map-marker',
+        matches: []
+    }
+]
 
 export default {
     name: 'DealerList',
@@ -87,25 +114,26 @@ export default {
         ...mapState([
             'dealers'
         ]),
-        availableTypes () {
-            const types = new Set()
+        availableGroups () {
+            const groups = new Set()
             this.dealers.forEach(dealer => {
-                if (dealer.spot_type) {
-                    types.add(dealer.spot_type)
+                const groupId = this.getDealerGroupId(dealer.spot_type)
+                if (groupId) {
+                    groups.add(groupId)
                 }
             })
-            return Array.from(types).sort()
+            return DEALER_GROUPS.filter(group => groups.has(group.id))
         },
         filteredDealers () {
             if (!this.dealers || this.dealers.length === 0) {
                 return []
             }
-            if (this.selectedTypes.length === 0) {
+            if (this.selectedGroups.length === 0) {
                 // Si aucun type sélectionné, ne rien afficher
                 return []
             }
             return this.dealers.filter(dealer => {
-                return this.selectedTypes.includes(dealer.spot_type)
+                return this.selectedGroups.includes(this.getDealerGroupId(dealer.spot_type))
             })
         }
     },
@@ -120,9 +148,9 @@ export default {
     watch: {
         dealers: {
             handler () {
-                // Initialiser avec tous les types sélectionnés si c'est la première fois
-                if (this.selectedTypes.length === 0 && this.availableTypes.length > 0) {
-                    this.selectedTypes = [...this.availableTypes]
+                // Initialiser avec tous les groupes sélectionnés si c'est la première fois
+                if (this.selectedGroups.length === 0 && this.availableGroups.length > 0) {
+                    this.selectedGroups = this.availableGroups.map(group => group.id)
                 }
             },
             immediate: true
@@ -164,33 +192,33 @@ export default {
                 this.zoom = Math.max(this.zoom - 1, this.minZoom)
             }
         },
-        toggleType (type) {
-            const index = this.selectedTypes.indexOf(type)
+        toggleGroup (groupId) {
+            const index = this.selectedGroups.indexOf(groupId)
             if (index > -1) {
-                this.selectedTypes.splice(index, 1)
+                this.selectedGroups.splice(index, 1)
             } else {
-                this.selectedTypes.push(type)
+                this.selectedGroups.push(groupId)
             }
         },
-        getDealerCountByType (type) {
+        getDealerCountByGroup (groupId) {
             if (!this.dealers || this.dealers.length === 0) {
                 return 0
             }
-            return this.dealers.filter(dealer => dealer.spot_type === type).length
+            return this.dealers.filter(
+                dealer => this.getDealerGroupId(dealer.spot_type) === groupId
+            ).length
+        },
+        getDealerGroupId (spotType) {
+            const type = (spotType || '').toLowerCase()
+            const group = DEALER_GROUPS.find(item =>
+                item.id !== 'others' && item.matches.some(match => type.includes(match))
+            )
+            return group ? group.id : 'others'
         },
         getMarkerIconClass (spotType) {
-            // Déterminer le type d'icône selon le spot_type
-            const type = (spotType || '').toLowerCase()
-            
-            if (type.includes('resto') || type.includes('restaurant')) {
-                return 'las la-hamburger' // Hamburger pour les restaurants
-            } else if (type.includes('cave') || type.includes('épicerie') || type.includes('epicerie') || type.includes('magasin') || type.includes('store')) {
-                return 'las la-shopping-bag' // Sac de shopping pour les caves et épiceries
-            } else if (type.includes('bar')) {
-                return 'las la-beer' // Bière pour les bars
-            } else {
-                return 'las la-map-marker' // Icône par défaut
-            }
+            const groupId = this.getDealerGroupId(spotType)
+            const group = DEALER_GROUPS.find(item => item.id === groupId)
+            return group ? group.icon : 'las la-map-marker'
         }
     }
 }
