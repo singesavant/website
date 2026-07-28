@@ -31,9 +31,9 @@
 				<li><strong>Lundi :</strong> 16h-23h</li>
 				<li><strong>Mardi :</strong> 16h-23h</li>
 				<li><strong>Mercredi :</strong> 16h-23h</li>
-				<li><strong>Jeudi :</strong> 16h-23h</li>
+				<li><strong>Jeudi :</strong> 16h-00h</li>
 				<li><strong>Vendredi :</strong> 16h-00h</li>
-				<li><strong>Samedi :</strong> 12h-00h</li>
+				<li><strong>Samedi :</strong> 14h-00h</li>
 			</ul>
                 </p>
 
