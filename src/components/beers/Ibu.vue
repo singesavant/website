@@ -30,20 +30,32 @@ export default {
     },
 
     props: {
-        ibus: String
+        ibus: [String, Number]
     },
 
     methods: {
         get_ibus: function () {
-            var ibus = parseInt(this.ibus)
-            if (ibus >= 0 && ibus <= 5) {
-                return ibus
-            } else
+            var value = parseFloat(this.ibus)
+            if (isNaN(value) || value <= 0) {
                 return 0
-
+            }
+            // EasyBeer amertume (IBU) → échelle d'affichage 1–5
+            if (value < 15) {
+                return 1
+            }
+            if (value < 25) {
+                return 2
+            }
+            if (value < 35) {
+                return 3
+            }
+            if (value < 50) {
+                return 4
+            }
+            return 5
         },
         get_missing_ibus: function () {
-            return (5 - this.get_ibus(this.ibus))
+            return (5 - this.get_ibus())
         }
     }
 }

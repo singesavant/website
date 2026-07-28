@@ -31,7 +31,7 @@
           <b-row align-h="center" class="available-beers">
             <b-col>
               <b-row class="beer-list" align-v="top">
-                <b-col align-v="bottom" sm="4" align="center" v-for="beer in orderBy(beers_in_production,'name')" :key="beer.web_name">
+                <b-col align-v="bottom" sm="4" align="center" v-for="beer in orderBy(beers_in_production,'nom')" :key="beer.slug || beer.nom">
                   <beer-card :beer="beer"/>
                 </b-col>
               </b-row>
@@ -65,11 +65,11 @@ export default {
     ]),
 
     beers_in_production: function () {
-      return this.beers.filter(beer => beer.published === true)
+      return this.beers
     },
 
     beers_not_produced_anymore: function () {
-      return this.beers.filter(beer => beer.published === true)
+      return this.beers
     },
 
     gifts_in_production: function () {
@@ -92,7 +92,9 @@ export default {
     this.is_loading = true
     Promise.all([
       this.$store.dispatch('LOAD_BEER_LIST'),
-      this.$store.dispatch('LOAD_BEER_LIST', { item_group: 'cadeaux' })
+      this.$store.dispatch('LOAD_BEER_LIST', { item_group: 'cadeaux' }).catch(() => {
+        // Gifts still come from ERPNext; ignore failures so beers still render.
+      })
     ]).then(() => {
       this.is_loading = false
       // Scroll vers l'ancre si présente dans l'URL
@@ -111,6 +113,8 @@ export default {
           }
         }
       })
+    }).catch(() => {
+      this.is_loading = false
     })
   },
   methods: {

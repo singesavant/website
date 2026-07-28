@@ -1,10 +1,9 @@
 // -*- mode: vue; js-indent-level: 2; -*-
 <template lang="html">
-    <router-link :to="{name: 'beer-detail', params: {slug: beer.name}}">
+    <router-link :to="{name: 'beer-detail', params: {slug: beer.slug || beer.name}}">
       <div class="beer-card">
-        <img class="beer-label-round" :src="beer.website_image|erp_static_url" :alt="beer.web_name">
-<!--        <p class="card-text" v-html="$options.filters.truncate(beer.description_html, 200, '...')"></p> -->
-        <h3>{{ beer.web_name }}</h3>
+        <img class="beer-label-round" :src="beer.imageUri|product_image_url" :alt="displayName">
+        <h3>{{ displayName }}</h3>
       </div>
     </router-link>
 </template>
@@ -15,8 +14,20 @@ export default {
   name: 'BeerCard',
   props: ['beer'],
 
+  computed: {
+    displayName: function () {
+      return this.beer.nomCommercial || this.beer.nom || this.beer.web_name || this.beer.name
+    }
+  },
+
   filters: {
-    erp_static_url (uri) {
+    product_image_url (uri) {
+      if (!uri) {
+        return ''
+      }
+      if (uri.startsWith('http://') || uri.startsWith('https://')) {
+        return uri
+      }
       return 'https://erp.singe-savant.com/' + uri
     }
   }
@@ -66,4 +77,3 @@ a {
 
 }
 </style>
-

@@ -9,9 +9,7 @@
     </b-col>
 
     <b-col cols="6" class="right">
-<!--      <mailchimp-subscribe action="https://singe-savant.us14.list-manage.com/subscribe/post?u=999332df614031c8e90ec190c&id=91d6425351"></mailchimp-subscribe> -->
-      <mailchimp-subscribe action="http://eepurl.com/h-fVtr"></mailchimp-subscribe> 
-
+      <mailchimp-subscribe action="https://singe-savant.us14.list-manage.com/subscribe?u=999332df614031c8e90ec190c&id=91d6425351"></mailchimp-subscribe>
     </b-col>
 
   </b-row>
