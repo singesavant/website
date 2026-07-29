@@ -20,7 +20,33 @@
               </div>
           </div>
 
-          <MglMap ref="map" :accessToken="accessToken" :mapStyle="mapStyle" :minZoom="minZoom" :maxZoom="maxZoom" :center="center" :zoom="zoom" :pitch="20">
+          <MglMap ref="map" :accessToken="accessToken" :mapStyle="mapStyle" :minZoom="minZoom" :maxZoom="maxZoom" :center="center" :zoom="zoom" :pitch="0">
+              <MglMarker :coordinates="brewery.coordinates" :title="brewery.name" :draggable="false">
+                  <div slot="marker" class="brewery-marker">
+                      <img :src="brewery.logo" alt="Brasserie du Singe Savant" />
+                  </div>
+                  <MglPopup>
+                      <div>
+                          <h4>{{ brewery.name }}</h4>
+                          {{ brewery.address }}
+                          <br/><small><em>Là ou toutes nos bières sont brassées - <router-link :to="{name: 'brewery/visit'}">Visiter la brasserie</router-link></em></small>
+                      </div>
+                  </MglPopup>
+              </MglMarker>
+
+              <MglMarker :coordinates="bar.coordinates" :title="bar.name" :draggable="false">
+                  <div slot="marker" class="brewery-marker">
+                      <img class="bar-logo" :src="bar.logo" alt="Bar du Singe Savant" />
+                  </div>
+                  <MglPopup>
+                      <div>
+                          <h4>{{ bar.name }}</h4>
+                          {{ bar.address }}
+                          <br/><small><em><router-link :to="{name: 'taproom'}">Venez gouter nos bières</router-link></em></small>
+                      </div>
+                  </MglPopup>
+              </MglMarker>
+
               <MglMarker v-for="dealer in filteredDealers" :key="dealer.name" :coordinates="dealer.position" :title="dealer.name" :draggable="false">
                   <div slot="marker" class="custom-marker">
                       <i :class="getMarkerIconClass(dealer.spot_type)"></i>
@@ -63,15 +89,27 @@ var data = {
     accessToken: "pk.eyJ1Ijoic2luZ2VzYXZhbnQiLCJhIjoiY2tsY2RiY2J6MG9nMzJ3czR3ejdwcGZxOCJ9.OfGS7zMY7PuU0kVjJrPm2Q", // your access token. Needed if you using Mapbox maps
     mapStyle: "mapbox://styles/mapbox/dark-v10", // your map style
     selectedGroups: [],
-    showFilterPanel: false
+    showFilterPanel: false,
+    brewery: {
+        name: 'Brasserie du Singe Savant',
+        address: '134 rue d\'Arras, 59000 Lille',
+        coordinates: [3.066089628835527, 50.62133450601392],
+        logo: '/images/home/logo.png'
+    },
+    bar: {
+        name: 'Bar du Singe Savant',
+        address: '94 rue d\'Arras, 59000 Lille',
+        coordinates: [3.0670073417286314, 50.622237591063715],
+        logo: '/images/home/bar_logo.jpg'
+    }
 }
 
 const DEALER_GROUPS = [
     {
         id: 'bars',
-        label: 'Bars',
+        label: 'Bars et brasseries',
         icon: 'las la-beer',
-        matches: ['bar']
+        matches: ['bar', 'brasserie']
     },
     {
         id: 'shops',
@@ -102,12 +140,6 @@ export default {
         MglPopup,
 
         'monkey-footer': MonkeyFooter
-    },
-
-    filters: {
-        erp_static_url (uri) {
-            return 'https://erp.singe-savant.com/' + uri
-        }
     },
 
     computed: {
@@ -163,9 +195,6 @@ export default {
     },
 
     methods: {
-        make_popup_content (dealer) {
-            return '<a href="' + dealer.link + '" target="_new">' + dealer.name + '</a> (' + dealer.type + ')'
-        },
         filterAddress (address) {
             if (!address) return ''
             // Enlever les parties "Phone :" et "Email :" et tout ce qui suit
@@ -225,8 +254,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  @import "~leaflet/dist/leaflet.css";
-
   .dealer-map-container {
     height: 100vh;
     position: relative;
@@ -368,4 +395,34 @@ export default {
       z-index: 1;
     }
 
+
+</style>
+
+<style lang="scss">
+  .mapboxgl-popup {
+      z-index: 3;
+  }
+
+  .brewery-marker {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      position: relative;
+  }
+
+  .brewery-marker img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+  }
+
+  .brewery-marker img.bar-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+  }
 </style>

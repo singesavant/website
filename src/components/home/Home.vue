@@ -90,29 +90,14 @@
 </template>
 
 <script lang="js">
-import { mapState } from 'vuex'
 import MonkeyFooter from '../Footer'
-//import Popup from '../Popup'
-
-var data = {
-}
 
 export default {
   name: 'Home',
 
   components: {
-    MonkeyFooter//,
-  //  Popup
-  },
-
-  data: function () {
-    return data
-  },
-  mounted: function () {
-  },
-  methods: {
-  },
-  computed: mapState([])
+    MonkeyFooter
+  }
 }
 </script>
 

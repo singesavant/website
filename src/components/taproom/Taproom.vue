@@ -149,30 +149,15 @@
 </template>
 
 <script lang="js">
-import { mapState } from 'vuex'
 import BeerHeader from '../beers/Header'
 import MonkeyFooter from '../Footer'
-
-var data = {
-}
 
 export default {
   name: 'Brewery',
 
-  computed: {
-    ...mapState([
-    ])
-  },
-
   components: {
     BeerHeader,
     MonkeyFooter
-  },
-
-  data: function () {
-    return data
-  },
-  methods: {
   }
 }
 </script>

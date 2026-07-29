@@ -36,10 +36,6 @@
 
 <script lang="js">
 
-import { mapState } from 'vuex'
-// import Cart from './shop/Cart.vue'
-// import Auth from './Auth.vue'
-
 var data = {
   menuIsVisible: false
 }
@@ -54,13 +50,7 @@ export default {
   },
   data: function () {
     return data
-  },
-  components: {
-//    Cart,
-//    Auth
-  },
-  computed:
-    mapState(['isAuthenticated', 'user'])
+  }
 }
 </script>
 

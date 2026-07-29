@@ -20,9 +20,6 @@
       }
     },
     methods: {
-      showModal() {
-        this.isModalVisible = true;
-      },
       closeModal() {
         this.isModalVisible = false;
       }

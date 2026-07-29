@@ -72,7 +72,6 @@ export default {
     ...mapState({
       beer: 'current_beer_details'
     }),
-    ...mapState(['isAuthenticated']),
     hasBeer: function () {
       return !!(this.beer && this.beer.slug)
     },
@@ -120,11 +119,6 @@ export default {
       this.is_loading = true
       this.$store.commit('SET_BEER_DETAILS', { details: {} })
       this.$store.dispatch('LOAD_BEER_DETAILS', { slug: slug })
-        .then(() => {
-          if (this.beer && this.beer.code) {
-            this.$store.dispatch('LOAD_ORDERABLE_ITEM_DETAILS', { item: this.beer })
-          }
-        })
         .catch(() => {})
         .then(() => {
           this.is_loading = false

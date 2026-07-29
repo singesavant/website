@@ -3,13 +3,6 @@
   <b-overlay :show="is_loading" sm="rounded">
   <div class="product" v-if="!is_loading && item">
 
-    <b-row align-h="center">
-      <b-col cols="3" class="text-center upper-header">
-        <b-icon icon="bucket"/>&nbsp;<router-link :to="{name: 'shop'}">Retour au shop</router-link>
-      </b-col>
-    </b-row>
-
-
     <b-row class="about" align-h="center">
       <b-col md="8" sm="10" class="left">
         <b-row class="infos">
@@ -18,13 +11,6 @@
           <b-col md="6" class="text-center">
             <b-img class="label w-80" :src="item.website_image|erp_static_url" :alt="item.name"/>
 
-            <b-row class="online-order" align-h="center">
-              <b-col align="left" align-v="bottom" cols="10">
-                <h2 class="beer-subtitle"><b-icon icon="bucket"/>&nbsp;Commander en ligne</h2>
-                <add-orderable-item-to-cart-widget :item="item" v-if="isAuthenticated"/>
-                <b-button v-else class="w-100" variant="primary" :to="{name: 'shop'}">Aller sur le Shop</b-button>
-              </b-col>
-            </b-row>
 
           </b-col>
 
@@ -55,17 +41,6 @@
 
 
 
-    <b-row class="buy" align-h="center">
-      <b-col cols="8">
-        <!-- Commandez en ligne,<br/>
-        nous vous livrons en MonkeyMobile électrique !<br/> -->
-        <router-link :to="{name: 'shop'}">
-          <b-button id="go-to-shop" variant="primary" >Go Shop !</b-button>
-        </router-link>
-
-        <p class="smaller">(Vous pouvez aussi acheter <router-link :to="{name: 'contact'}">sur place</router-link>)</p>
-      </b-col>
-    </b-row>
 
     <b-row class="other-beers justify-content-md-center">
       <b-col cols="12" align="center">
@@ -98,17 +73,10 @@
 
 <script lang="js">
 import { mapState } from 'vuex'
-import Vue from 'vue'
-
-import lodash from 'lodash'
-import VueLodash from 'vue-lodash'
-
-Vue.use(VueLodash, lodash)
+import _ from 'lodash'
 
 import BeerCard from './BeerCard.vue'
 import MonkeyFooter from '../Footer.vue'
-
-import _ from 'lodash'
 
 export default {
   name: 'ItemDetail',
@@ -117,7 +85,7 @@ export default {
     ...mapState({
       item: 'current_beer_details'
     }),
-    ...mapState(['isAuthenticated', 'beers']),
+    ...mapState(['beers']),
     ...{
       get_five_other_beers: function () {
         return _.sampleSize(this.beers.filter(item => item.disabled === false && item.name !== this.item.name), 5)
@@ -158,8 +126,6 @@ export default {
       this.$store.dispatch('LOAD_BEER_DETAILS', {slug: this.$route.params.slug})
         .then(() => {
           this.is_loading = false
-
-          this.$store.dispatch('LOAD_ORDERABLE_ITEM_DETAILS', {item: this.item})
         })
 
     }

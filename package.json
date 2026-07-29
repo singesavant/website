@@ -10,22 +10,13 @@
   "dependencies": {
     "@sentry/browser": "^6.1.0",
     "@sentry/integrations": "^6.1.0",
-    "@types/leaflet": "^1.5.11",
-    "@vue-stripe/vue-stripe": "^4.1.4",
-    "acorn": "^6.0.0",
-    "acorn-dynamic-import": "^4.0.0",
-    "ajv": "^6.9.1",
     "axios": "^0.21.1",
     "bootstrap-vue": "^2.21.2",
     "core-js": "^3.6.4",
-    "jquery": "^3.4.1",
-    "leaflet": "^1.6.0",
     "lodash": "^4.17.15",
     "mapbox-gl": "^2.1.1",
-    "vee-validate": "^3.2.5",
     "vue": "2",
     "vue-analytics": "^5.22.1",
-    "vue-authenticate": "^1.4.1",
     "vue-axios": "^3.2.4",
     "vue-browser-detect-plugin": "^0.1.13",
     "vue-dplayer": "^0.0.10",
@@ -33,9 +24,7 @@
     "vue-mapbox": "^0.4.1",
     "vue-router": "^3.5.1",
     "vue2-filters": "^0.12.0",
-    "vue2-leaflet": "^2.6.0",
-    "vuex": "^3.6.2",
-    "vuex-persistedstate": "3"
+    "vuex": "^3.6.2"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "~4.2.0",

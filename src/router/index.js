@@ -2,7 +2,6 @@
 
 import Vue from 'vue'
 import Router from 'vue-router'
-import Popup from '@/components/Popup'
 import Home from '@/components/home/Home'
 import Contact from '@/components/Come'
 import Taproom from '@/components/taproom/Taproom'
@@ -53,11 +52,6 @@ export default new Router({
       name: 'contact',
       path: '/contact',
       component: Contact
-    },
-    {
-      name: 'popup',
-      path: '/popup',
-      component: Popup
     },
     {
       path: '/taproom',

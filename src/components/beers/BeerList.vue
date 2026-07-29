@@ -10,21 +10,6 @@
         </b-col>
       </b-row>
 
-      <b-row v-if="gifts_in_production.length > 0" align-h="center" class="gifts-section">
-        <b-col cols="12" md="8">
-          <center><h2>Packs et idées (auto)cadeaux</h2></center>
-          <b-row align-h="center" class="available-gifts">
-            <b-col>
-              <b-row class="gift-list" align-v="top">
-                <b-col align-v="bottom" sm="4" align="center" v-for="gift in orderBy(gifts_in_production,'name')" :key="gift.web_name">
-                  <beer-card :beer="gift"/>
-                </b-col>
-              </b-row>
-            </b-col>
-          </b-row>
-        </b-col>
-      </b-row>
-
       <b-row align-h="center" class="beers-section">
         <b-col cols="12" md="8">
           <center><h2>Les biéres</h2></center>
@@ -60,20 +45,11 @@ export default {
 
   computed: {
     ...mapState([
-      'beers',
-      'gifts'
+      'beers'
     ]),
 
     beers_in_production: function () {
       return this.beers
-    },
-
-    beers_not_produced_anymore: function () {
-      return this.beers
-    },
-
-    gifts_in_production: function () {
-      return this.gifts.filter(gift => gift.published === true)
     }
   },
 
@@ -90,12 +66,7 @@ export default {
   },
   mounted: function () {
     this.is_loading = true
-    Promise.all([
-      this.$store.dispatch('LOAD_BEER_LIST'),
-      this.$store.dispatch('LOAD_BEER_LIST', { item_group: 'cadeaux' }).catch(() => {
-        // Gifts still come from ERPNext; ignore failures so beers still render.
-      })
-    ]).then(() => {
+    this.$store.dispatch('LOAD_BEER_LIST').then(() => {
       this.is_loading = false
       // Scroll vers l'ancre si présente dans l'URL
       this.$nextTick(() => {
@@ -123,8 +94,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.beer-list,
-.gift-list {
+.beer-list {
   margin-top: 20px;
   
   .col {
@@ -157,12 +127,7 @@ export default {
     margin-top: 10px;
 }
 
-.gifts-section {
-    margin-top: 20px;
-}
-
-.available-beers,
-.available-gifts {
+.available-beers {
     background-color: white;
     margin-bottom: 20px;
     padding-bottom: 10px;
