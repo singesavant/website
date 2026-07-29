@@ -7,6 +7,7 @@ import Contact from '@/components/Come'
 import Taproom from '@/components/taproom/Taproom'
 import Brewery from '@/components/brewery/Brewery'
 import Visit from '@/components/brewery/Visit'
+import Kegs from '@/components/brewery/Kegs'
 import BeerDetail from '@/components/beers/BeerDetail'
 import ItemDetail from '@/components/beers/ItemDetail'
 import BeerList from '@/components/beers/BeerList'
@@ -72,6 +73,13 @@ export default new Router({
       name: 'brewery/visit',
       components: {
         'default': Visit
+      }
+    },
+    {
+      path: '/brewery/kegs',
+      name: 'brewery/kegs',
+      components: {
+        'default': Kegs
       }
     },
     {

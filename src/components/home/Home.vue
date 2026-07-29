@@ -69,11 +69,20 @@
           </b-col>
 
           <b-col cols="4">
-            <div class="tile">
+            <div class="tile half-tile">
               <div class="zoomable visit">
                 <router-link :to="{name: 'brewery/visit'}">
                   <div class="tile-text-wrapper">
                     <h2 class="tile-title">Visiter la brasserie</h2>
+                  </div>
+                </router-link>
+              </div>
+            </div>
+            <div class="tile half-tile">
+              <div class="zoomable kegs">
+                <router-link :to="{name: 'brewery/kegs'}">
+                  <div class="tile-text-wrapper">
+                    <h2 class="tile-title">Louer une tireuse et des fûts</h2>
                   </div>
                 </router-link>
               </div>
@@ -140,6 +149,7 @@ export default {
     }
 
     .tile {
+        position: relative;
         height: 100%;
         border: 2px solid white;
 
@@ -262,8 +272,17 @@ export default {
     background-size: 60%, cover !important;
 }
 
+.half-tile {
+    height: 50% !important;
+}
+
 .visit {
     background: url('/images/home/visit_text.png'), url('/images/home/visit.jpg');
+    background-size: 60%, cover !important;
+}
+
+.kegs {
+    background: url('/images/home/kegs_text.png'), url('/images/home/kegs.png');
     background-size: 60%, cover !important;
 }
 
