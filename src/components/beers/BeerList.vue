@@ -45,11 +45,14 @@ export default {
 
   computed: {
     ...mapState([
-      'beers'
+      'beers',
+      'broken_images'
     ]),
 
+    // A beer is shown only with its logo: not without an image, nor when the
+    // image fails to load (a logo just removed from EasyBeer, for instance).
     beers_in_production: function () {
-      return this.beers
+      return this.beers.filter(beer => beer.imageUri && !this.broken_images[beer.imageUri])
     }
   },
 

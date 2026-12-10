@@ -13,6 +13,9 @@ const store = new Vuex.Store({
     beers: [],
     dealers: [],
     current_beer_details: {},
+    // Image URLs that failed to load in the browser (a logo removed from
+    // EasyBeer, for instance): the beers using them are not shown.
+    broken_images: {},
   },
   actions: {
     LOAD_BEER_DETAILS: function ({ commit }, { slug }) {
@@ -65,6 +68,12 @@ const store = new Vuex.Store({
 
     SET_BEER_DETAILS: (state, { details }) => {
       state.current_beer_details = details
+    },
+
+    MARK_IMAGE_BROKEN: (state, { url }) => {
+      if (url) {
+        Vue.set(state.broken_images, url, true)
+      }
     }
   },
   getters: {
