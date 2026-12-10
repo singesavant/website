@@ -72,14 +72,17 @@ a {
       }
     }
 
+    // The logos (logo_web in EasyBeer) are shown whole, without any
+    // cropping: they are square images with a transparent background, some
+    // round labels that fill the whole square, some other shapes.
     .beer-label-round {
-        border: 1px solid black;
-        width: 90%;
-        object-fit: fill;
-        clip-path: circle(35% at center);
-
+        display: block;
+        width: 80%;
+        max-width: 250px;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        margin: 0 auto 10px;
         padding: 0px;
-        margin: -30px;
     }
 
 }

@@ -145,15 +145,6 @@ export default {
         display: flex;
         flex-direction: column;
         align-items: center;
-        
-        .beer-label-round {
-            @media (max-width: 575.98px) {
-                width: 100% !important;
-                max-width: 100% !important;
-                min-width: 200px;
-                clip-path: circle(40% at center);
-            }
-        }
     }
 }
 
