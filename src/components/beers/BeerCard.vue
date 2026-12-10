@@ -2,7 +2,7 @@
 <template lang="html">
     <router-link :to="{name: 'beer-detail', params: {slug: beer.slug || beer.name}}">
       <div class="beer-card">
-        <img class="beer-label-round" :src="beer.imageUri|product_image_url" :alt="displayName">
+        <img class="beer-label-round" :src="beer.imageUri|product_image_url" :alt="displayName" @error="onImageError">
         <h3>{{ displayName }}</h3>
       </div>
     </router-link>
@@ -17,6 +17,13 @@ export default {
   computed: {
     displayName: function () {
       return this.beer.nomCommercial || this.beer.nom || this.beer.web_name || this.beer.name
+    }
+  },
+
+  methods: {
+    // A beer whose logo cannot be loaded is not shown (see BeerList).
+    onImageError: function () {
+      this.$store.commit('MARK_IMAGE_BROKEN', { url: this.beer.imageUri })
     }
   },
 
@@ -65,14 +72,17 @@ a {
       }
     }
 
+    // The logos (logo_web in EasyBeer) are shown whole, without any
+    // cropping: they are square images with a transparent background, some
+    // round labels that fill the whole square, some other shapes.
     .beer-label-round {
-        border: 1px solid black;
-        width: 90%;
-        object-fit: fill;
-        clip-path: circle(35% at center);
-
+        display: block;
+        width: 80%;
+        max-width: 250px;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        margin: 0 auto 10px;
         padding: 0px;
-        margin: -30px;
     }
 
 }

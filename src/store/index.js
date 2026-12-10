@@ -11,8 +11,12 @@ const store = new Vuex.Store({
 
   state: {
     beers: [],
+    packs: [],
     dealers: [],
     current_beer_details: {},
+    // Image URLs that failed to load in the browser (a logo removed from
+    // EasyBeer, for instance): the beers using them are not shown.
+    broken_images: {},
   },
   actions: {
     LOAD_BEER_DETAILS: function ({ commit }, { slug }) {
@@ -31,6 +35,17 @@ const store = new Vuex.Store({
       return new Promise((resolve, reject) => {
         axios.get('/beers/').then((response) => {
           commit('SET_BEER_LIST', { list: response.data })
+          resolve()
+        }, () => {
+          reject()
+        })
+      })
+    },
+
+    LOAD_PACK_LIST: function ({ commit }) {
+      return new Promise((resolve, reject) => {
+        axios.get('/packs/').then((response) => {
+          commit('SET_PACK_LIST', { list: response.data })
           resolve()
         }, () => {
           reject()
@@ -59,12 +74,22 @@ const store = new Vuex.Store({
       state.beers = list
     },
 
+    SET_PACK_LIST: (state, { list }) => {
+      state.packs = list
+    },
+
     SET_DEALER_LIST: (state, { list }) => {
       state.dealers = list
     },
 
     SET_BEER_DETAILS: (state, { details }) => {
       state.current_beer_details = details
+    },
+
+    MARK_IMAGE_BROKEN: (state, { url }) => {
+      if (url) {
+        Vue.set(state.broken_images, url, true)
+      }
     }
   },
   getters: {

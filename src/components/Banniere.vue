@@ -1,5 +1,7 @@
 // -*- mode: vue; js-indent-level: 2; -*-
 <script lang="js">
+import { isPeriodeNoel } from '@/utils/periodeNoel'
+
 export default {
   name: 'Banniere',
   props: {
@@ -20,12 +22,8 @@ export default {
   },
   methods: {
     isNotificationPeriod() {
-      const now = new Date();
-      const month = now.getMonth(); // 0-11, décembre = 11
-      const day = now.getDate(); // 1-31
-      
-      // Vérifier si on est en décembre (month === 11) et entre le 1er et le 25
-      return month === 11 && day >= 1 && day <= 25;
+      // Même période que la mise en avant des packs (voir utils/periodeNoel.js)
+      return isPeriodeNoel();
     },
     closeBanner() {
       this.showNotification = false;

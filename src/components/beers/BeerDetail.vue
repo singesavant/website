@@ -6,7 +6,7 @@
 
     <b-row class="badge-header" align-h="center">
       <b-col class="background" sm="8">
-        <img class="label" :src="beer.imageUri|product_image_url" :alt="displayName">
+        <img class="label" :src="beer.imageUri|product_image_url" :alt="displayName" @error="onImageError">
       </b-col>
     </b-row>
 
@@ -70,10 +70,15 @@ export default {
 
   computed: {
     ...mapState({
-      beer: 'current_beer_details'
+      beer: 'current_beer_details',
+      broken_images: 'broken_images'
     }),
+    // A beer without a working logo is treated as an unknown beer.
     hasBeer: function () {
-      return !!(this.beer && this.beer.slug)
+      return !!(
+        this.beer && this.beer.slug && this.beer.imageUri &&
+        !this.broken_images[this.beer.imageUri]
+      )
     },
     displayName: function () {
       return this.beer.nomCommercial || this.beer.nom
@@ -114,6 +119,9 @@ export default {
     this.fetchData()
   },
   methods: {
+    onImageError: function () {
+      this.$store.commit('MARK_IMAGE_BROKEN', { url: this.beer.imageUri })
+    },
     fetchData: function () {
       var slug = this.$route.params.slug
       this.is_loading = true
