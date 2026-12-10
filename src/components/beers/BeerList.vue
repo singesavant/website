@@ -10,20 +10,41 @@
         </b-col>
       </b-row>
 
-      <b-row align-h="center" class="beers-section">
-        <b-col cols="12" md="8">
-          <center><h2>Les biéres</h2></center>
-          <b-row align-h="center" class="available-beers">
-            <b-col>
-              <b-row class="beer-list" align-v="top">
-                <b-col align-v="bottom" sm="4" align="center" v-for="beer in orderBy(beers_in_production,'nom')" :key="beer.slug || beer.nom">
-                  <beer-card :beer="beer"/>
+      <!-- Les packs sont au-dessus des bières pendant la période de Noël (mêmes
+           dates que le bandeau), en dessous le reste de l'année. -->
+      <div class="product-sections">
+        <template v-for="section in sections">
+          <b-row v-if="section === 'packs' && packs_published.length > 0" :key="section" align-h="center" class="gifts-section">
+            <b-col cols="12" md="8">
+              <center><h2>Packs et idées (auto)cadeaux</h2></center>
+              <b-row align-h="center" class="available-gifts">
+                <b-col>
+                  <b-row class="gift-list" align-v="top">
+                    <b-col align-v="bottom" sm="4" align="center" v-for="pack in orderBy(packs_published,'nom')" :key="pack.slug || pack.nom">
+                      <beer-card :beer="pack"/>
+                    </b-col>
+                  </b-row>
                 </b-col>
               </b-row>
             </b-col>
           </b-row>
-        </b-col>
-      </b-row>
+
+          <b-row v-if="section === 'beers'" :key="section" align-h="center" class="beers-section">
+            <b-col cols="12" md="8">
+              <center><h2>Les biéres</h2></center>
+              <b-row align-h="center" class="available-beers">
+                <b-col>
+                  <b-row class="beer-list" align-v="top">
+                    <b-col align-v="bottom" sm="4" align="center" v-for="beer in orderBy(beers_in_production,'nom')" :key="beer.slug || beer.nom">
+                      <beer-card :beer="beer"/>
+                    </b-col>
+                  </b-row>
+                </b-col>
+              </b-row>
+            </b-col>
+          </b-row>
+        </template>
+      </div>
     </b-overlay>
     <monkey-footer/>
   </div>
@@ -35,6 +56,7 @@ import BeerHeader from './Header'
 import BeerCard from './BeerCard'
 import MonkeyFooter from '../Footer'
 import Vue2Filters from 'vue2-filters'
+import { isPeriodeNoel } from '@/utils/periodeNoel'
 
 var data = {
   is_loading: false
@@ -46,6 +68,7 @@ export default {
   computed: {
     ...mapState([
       'beers',
+      'packs',
       'broken_images'
     ]),
 
@@ -53,6 +76,16 @@ export default {
     // image fails to load (a logo just removed from EasyBeer, for instance).
     beers_in_production: function () {
       return this.beers.filter(beer => beer.imageUri && !this.broken_images[beer.imageUri])
+    },
+
+    // The packs follow the same rule as the beers.
+    packs_published: function () {
+      return this.packs.filter(pack => pack.imageUri && !this.broken_images[pack.imageUri])
+    },
+
+    // Order of the sections: the packs are put forward during Christmas.
+    sections: function () {
+      return isPeriodeNoel() ? ['packs', 'beers'] : ['beers', 'packs']
     }
   },
 
@@ -69,6 +102,8 @@ export default {
   },
   mounted: function () {
     this.is_loading = true
+    // A failure to load the packs must not prevent showing the beers.
+    this.$store.dispatch('LOAD_PACK_LIST').catch(() => {})
     this.$store.dispatch('LOAD_BEER_LIST').then(() => {
       this.is_loading = false
       // Scroll vers l'ancre si présente dans l'URL
@@ -97,7 +132,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.beer-list {
+.beer-list,
+.gift-list {
   margin-top: 20px;
   
   .col {
@@ -130,7 +166,12 @@ export default {
     margin-top: 10px;
 }
 
-.available-beers {
+.gifts-section {
+    margin-top: 20px;
+}
+
+.available-beers,
+.available-gifts {
     background-color: white;
     margin-bottom: 20px;
     padding-bottom: 10px;
@@ -148,7 +189,8 @@ export default {
     }
 }
 
-.available-beers {
+// Space before the footer, after whichever section comes last.
+.product-sections > .row:last-child {
     margin-bottom: 10vh;
 }
 

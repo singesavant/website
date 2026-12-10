@@ -11,6 +11,7 @@ const store = new Vuex.Store({
 
   state: {
     beers: [],
+    packs: [],
     dealers: [],
     current_beer_details: {},
     // Image URLs that failed to load in the browser (a logo removed from
@@ -41,6 +42,17 @@ const store = new Vuex.Store({
       })
     },
 
+    LOAD_PACK_LIST: function ({ commit }) {
+      return new Promise((resolve, reject) => {
+        axios.get('/packs/').then((response) => {
+          commit('SET_PACK_LIST', { list: response.data })
+          resolve()
+        }, () => {
+          reject()
+        })
+      })
+    },
+
     LOAD_DEALER_LIST: function ({ commit }) {
       axios.get('/dealers/').then((response) => {
         var dealers = [];
@@ -60,6 +72,10 @@ const store = new Vuex.Store({
   mutations: {
     SET_BEER_LIST: (state, { list }) => {
       state.beers = list
+    },
+
+    SET_PACK_LIST: (state, { list }) => {
+      state.packs = list
     },
 
     SET_DEALER_LIST: (state, { list }) => {
